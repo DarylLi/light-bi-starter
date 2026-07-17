@@ -1,0 +1,29 @@
+// 全局 scss mixin，通过 vite.config.js 的 css.preprocessorOptions.scss.additionalData
+// 自动注入到每一个 <style lang="scss"> 开头，组件里不需要手动 @use/@import 就能直接用。
+//
+// 注意：颜色不写在这里。颜色走的是 src/config/colors.js 生成的 CSS 自定义属性
+// (var(--bi-xxx))，因为明暗主题切换是运行时切 CSS 变量实现的 (见 useThemeMode.js)；
+// scss 变量在编译期就被写死，没法响应运行时的主题切换，所以这里只放和颜色无关的
+// 布局类 mixin。
+
+// 水平垂直居中的 flex 容器，$direction 可传 row/column
+@mixin flex-center($direction: row) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: $direction;
+}
+
+// 面板/悬浮窗常见的"玻璃质感"底色 + 描边，配合 var(--bi-xxx) 使用，
+// $bg-alpha/$border-alpha 允许各处按需要微调透明度
+@mixin glass-surface($bg-alpha: 0.03, $border-alpha: 0.2) {
+  background: rgba(var(--bi-surface-rgb), $bg-alpha);
+  border: 1px solid rgba(var(--bi-primary-rgb), $border-alpha);
+}
+
+// 单行省略号截断，表格/标题里常用
+@mixin ellipsis {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

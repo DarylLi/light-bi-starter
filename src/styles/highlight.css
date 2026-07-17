@@ -1,0 +1,96 @@
+/**
+ * 代码高亮 (highlight.js) 的 token 配色。
+ *
+ * 不走 src/config/colors.js 那套 --bi-xxx CSS 变量：那边是"品牌色"单一数据源，
+ * 这里要覆盖的是 .hljs-keyword / .hljs-string / .hljs-comment 等十几个语法 token 类，
+ * 是另一套更细粒度的"高亮主题皮肤"，硬塞进品牌色 token 表只会让 colors.js 变得臃肿。
+ * 明暗切换直接用 installColorTokens() 已经打在 <html data-theme="dark|light"> 上的
+ * data-theme 属性做选择器区分即可，这也是 colors.js 注释里预留的转义口子。
+ *
+ * 全局 (非 scoped) 引入：代码块是通过 v-html 注入到聊天气泡里的，不在任何组件的
+ * scoped 样式作用域内，必须用全局样式才能命中。
+ */
+
+[data-theme="dark"] .hljs-keyword,
+[data-theme="dark"] .hljs-selector-tag,
+[data-theme="dark"] .hljs-literal,
+[data-theme="dark"] .hljs-operator {
+  color: #ff79c6;
+}
+[data-theme="dark"] .hljs-string,
+[data-theme="dark"] .hljs-regexp,
+[data-theme="dark"] .hljs-addition {
+  color: #7ee787;
+}
+[data-theme="dark"] .hljs-comment,
+[data-theme="dark"] .hljs-quote {
+  color: #7a8aa3;
+  font-style: italic;
+}
+[data-theme="dark"] .hljs-number,
+[data-theme="dark"] .hljs-deletion {
+  color: #ffb454;
+}
+[data-theme="dark"] .hljs-title,
+[data-theme="dark"] .hljs-title.function_,
+[data-theme="dark"] .hljs-built_in {
+  color: #40a0ff;
+}
+[data-theme="dark"] .hljs-attr,
+[data-theme="dark"] .hljs-attribute,
+[data-theme="dark"] .hljs-variable,
+[data-theme="dark"] .hljs-template-variable {
+  color: #79c0ff;
+}
+[data-theme="dark"] .hljs-tag,
+[data-theme="dark"] .hljs-name,
+[data-theme="dark"] .hljs-selector-id,
+[data-theme="dark"] .hljs-selector-class {
+  color: #56d4dd;
+}
+[data-theme="dark"] .hljs-type,
+[data-theme="dark"] .hljs-class .hljs-title {
+  color: #a78bfa;
+}
+
+[data-theme="light"] .hljs-keyword,
+[data-theme="light"] .hljs-selector-tag,
+[data-theme="light"] .hljs-literal,
+[data-theme="light"] .hljs-operator {
+  color: #d6006e;
+}
+[data-theme="light"] .hljs-string,
+[data-theme="light"] .hljs-regexp,
+[data-theme="light"] .hljs-addition {
+  color: #1f9d55;
+}
+[data-theme="light"] .hljs-comment,
+[data-theme="light"] .hljs-quote {
+  color: #6b7785;
+  font-style: italic;
+}
+[data-theme="light"] .hljs-number,
+[data-theme="light"] .hljs-deletion {
+  color: #d48806;
+}
+[data-theme="light"] .hljs-title,
+[data-theme="light"] .hljs-title.function_,
+[data-theme="light"] .hljs-built_in {
+  color: #1a73e8;
+}
+[data-theme="light"] .hljs-attr,
+[data-theme="light"] .hljs-attribute,
+[data-theme="light"] .hljs-variable,
+[data-theme="light"] .hljs-template-variable {
+  color: #0969da;
+}
+[data-theme="light"] .hljs-tag,
+[data-theme="light"] .hljs-name,
+[data-theme="light"] .hljs-selector-id,
+[data-theme="light"] .hljs-selector-class {
+  color: #0a7c8c;
+}
+[data-theme="light"] .hljs-type,
+[data-theme="light"] .hljs-class .hljs-title {
+  color: #7048e8;
+}
